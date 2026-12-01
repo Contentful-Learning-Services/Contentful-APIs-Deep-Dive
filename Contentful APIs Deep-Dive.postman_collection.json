@@ -1,0 +1,1626 @@
+{
+  "info": {
+    "_postman_id": "abc7dee6-56ae-4c37-9b44-0c4db33790b5",
+    "name": "Contentful APIs Deep-Dive",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49588029",
+    "_collection_link": "https://go.postman.co/collection/49588029-abc7dee6-56ae-4c37-9b44-0c4db33790b5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Delivery",
+      "item": [
+        {
+          "name": "Filters",
+          "item": [
+            {
+              "name": "By Content type",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries?access_token={{cda-token}}",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "entries"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "content_type",
+                      "value": "{{content-type}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "1000",
+                      "description": "up to 1000 in return",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "locale",
+                      "value": "*",
+                      "description": "by code or * for all",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include",
+                      "value": "6",
+                      "description": "references deep",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PREVIEW | By Content type",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cpa-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries?access_token={{cpa-token}}",
+                  "host": [
+                    "{{cpa-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "entries"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cpa-token}}"
+                    },
+                    {
+                      "key": "content_type",
+                      "value": "{{content-type}}",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "By Content type With Locale",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries?access_token={{cda-token}}&content_type={{content-type}}",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "entries"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "content_type",
+                      "value": "{{content-type}}"
+                    },
+                    {
+                      "key": "locale",
+                      "value": "*",
+                      "description": "search for all locales",
+                      "disabled": true
+                    },
+                    {
+                      "key": "locale",
+                      "value": "de",
+                      "description": "search specific locale",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Paginate",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries?access_token={{cda-token}}&limit=10&skip=8",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "entries"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "content_type",
+                      "value": "{{content-type}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10",
+                      "description": "Max = 1000"
+                    },
+                    {
+                      "key": "skip",
+                      "value": "8",
+                      "description": "(page - 1) * limit => (0 , 2, 4, 6)"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "By Collection",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries?access_token={{cda-token}}&sys.contentType.sys.id[in]=landingPage,heroBanner",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "entries"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "sys.contentType.sys.id[in]",
+                      "value": "landingPage,heroBanner",
+                      "description": "for when I want to search for a collection of Content Types\n"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "By inequality",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries?access_token={{cda-token}}&sys.contentType.sys.id[ne]=landingPage",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "entries"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "sys.contentType.sys.id[ne]",
+                      "value": "landingPage"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "By Range",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries?access_token={{cda-token}}&sys.updatedAt[gte]=2022-01-01T00:00:00Z",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "entries"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "sys.updatedAt[gte]",
+                      "value": "2022-01-01T00:00:00Z",
+                      "description": "greater than or equal to"
+                    },
+                    {
+                      "key": "sys.updatedAt[lte]",
+                      "value": "2024-01-01T00:00:00Z",
+                      "description": "less than or equal to ",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "By Tags",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries?access_token={{cda-token}}&metadata.tags.sys.id[in]=newsItems",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "entries"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "metadata.tags.sys.id[all]",
+                      "value": "chigoriddim, newsItems",
+                      "description": "Returns a list of entries according to the specified set of tag IDs.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "metadata.tags.sys.id[in]",
+                      "value": "newsItems",
+                      "description": "Returns a list of entries according to one or more of the specified tag IDs."
+                    },
+                    {
+                      "key": "metadata.tags[exists]",
+                      "value": "true",
+                      "description": "Returns all entries that are assigned with tags.",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Tag Resolution",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/tags/newsItems?access_token={{cda-token}}&sys.id[in]=newsItems",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "tags",
+                    "newsItems"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "metadata.tags[exists]",
+                      "value": "true",
+                      "description": "Returns all entries that are assigned with tags.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sys.id[in]",
+                      "value": "newsItems",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Concept Resolution",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/taxonomy/concepts/1oOJ1kzvql6bdXkTjhB6DR?access_token={{cda-token}}",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "taxonomy",
+                    "concepts",
+                    "1oOJ1kzvql6bdXkTjhB6DR"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Using Slug",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries?access_token={{cda-token}}&content_type={{content-type}}&fields.slug=welcome",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "entries"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "content_type",
+                      "value": "{{content-type}}"
+                    },
+                    {
+                      "key": "fields.slug",
+                      "value": "welcome"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Using ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries/2AuYCdix1yW2WI9JgaBzJE?access_token={{cda-token}}&content_type={{content-type}}&id=2AuYCdix1yW2WI9JgaBzJE",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "entries",
+                    "2AuYCdix1yW2WI9JgaBzJE"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "content_type",
+                      "value": "{{content-type}}"
+                    },
+                    {
+                      "key": "fields.slug",
+                      "value": "welcome",
+                      "description": "by slug value in field",
+                      "disabled": true
+                    },
+                    {
+                      "key": "id",
+                      "value": "2AuYCdix1yW2WI9JgaBzJE",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Sync",
+          "item": [
+            {
+              "name": "Initial download",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "    const returnedData = pm.response.json();",
+                      "",
+                      "    const nextSyncUrl = returnedData.nextSyncUrl;",
+                      "    const syncToken = nextSyncUrl.match(/sync_token=([^&]+)/)[1];",
+                      "    pm.collectionVariables.set('syncToken', syncToken);",
+                      "    console.log(syncToken)"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/sync?access_token={{cda-token}}&initial=true",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "sync"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "initial",
+                      "value": "true",
+                      "description": "is it the first time?"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delta Updates Using Sync token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "    const returnedData = pm.response.json();",
+                      "",
+                      "    const nextSyncUrl = returnedData.nextSyncUrl;",
+                      "    const syncToken = nextSyncUrl.match(/sync_token=([^&]+)/)[1];",
+                      "    pm.collectionVariables.set('syncToken', syncToken);",
+                      "    console.log(syncToken)"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/sync?access_token={{cda-token}}&sync_token=CkzCjMOoBMOJPTHDsSRPBsK3wr3DuMKXw5zDosKpw6rDhsK-GFxhG8KCTcOgEsOlb8KUEwMGwrjDvwnDsMO2wqZka8Orw5bCpTTClCLClXDDmWbDoMK7wo7Dpj7CsVLDlD3CnRHCkMO7wpLDghUuwrrCgG9NfsOQH0vCtsK3WTFWGMKRJHjDgsKbw4cUwpvDlcKZSMOjwo7CulPDiwHCukt2w6TCisOJwrEUAEPCmlxiHBcmWz7CpsOIUi4hbsOqCA",
+                  "host": [
+                    "{{cda-endpoint}}"
+                  ],
+                  "path": [
+                    "spaces",
+                    "{{space-id}}",
+                    "environments",
+                    "{{environment-id}}",
+                    "sync"
+                  ],
+                  "query": [
+                    {
+                      "key": "access_token",
+                      "value": "{{cda-token}}"
+                    },
+                    {
+                      "key": "sync_token",
+                      "value": "CkzCjMOoBMOJPTHDsSRPBsK3wr3DuMKXw5zDosKpw6rDhsK-GFxhG8KCTcOgEsOlb8KUEwMGwrjDvwnDsMO2wqZka8Orw5bCpTTClCLClXDDmWbDoMK7wo7Dpj7CsVLDlD3CnRHCkMO7wpLDghUuwrrCgG9NfsOQH0vCtsK3WTFWGMKRJHjDgsKbw4cUwpvDlcKZSMOjwo7CulPDiwHCukt2w6TCisOJwrEUAEPCmlxiHBcmWz7CpsOIUi4hbsOqCA",
+                      "description": "from the initial download"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Management",
+      "item": [
+        {
+          "name": "Create a content type",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.contentful.management.v1+json",
+                "type": "text"
+              },
+              {
+                "key": "X-Contentful-Version",
+                "value": "X",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cma-token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"💎 Component Chigo\",\n    \"fields\": [\n        {\n            \"id\": \"title\",\n            \"name\": \"Title\",\n            \"required\": true,\n            \"localized\": true,\n            \"type\": \"Symbol\",\n            \"validations\": [\n                {\n                    \"size\": {\n                        \"min\": 2,\n                        \"max\": 50\n                    }\n                }\n            ]\n        },\n        {\n            \"id\": \"body\",\n            \"name\": \"Body\",\n            \"required\": true,\n            \"localized\": true,\n            \"type\": \"Text\"\n        },\n        {\n            \"id\": \"labels\",\n            \"name\": \"Labels\",\n            \"type\": \"Array\",\n            \"localized\": false,\n            \"items\": {\n                \"type\": \"Symbol\"\n            },\n            \"defaultValue\": {\n                \"en-US\": [\n                    \"quick_read\",\n                    \"easy\"\n                ]\n            }\n        }\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{cma-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/content_types/componentChigo",
+              "host": [
+                "{{cma-endpoint}}"
+              ],
+              "path": [
+                "spaces",
+                "{{space-id}}",
+                "environments",
+                "{{environment-id}}",
+                "content_types",
+                "componentChigo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Activate Content type",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.contentful.management.v1+json",
+                "type": "text"
+              },
+              {
+                "key": "X-Contentful-Version",
+                "value": "1",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cma-token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{cma-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/content_types/componentChigo/published",
+              "host": [
+                "{{cma-endpoint}}"
+              ],
+              "path": [
+                "spaces",
+                "{{space-id}}",
+                "environments",
+                "{{environment-id}}",
+                "content_types",
+                "componentChigo",
+                "published"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deactivate Content type",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.contentful.management.v1+json",
+                "type": "text"
+              },
+              {
+                "key": "X-Contentful-Version",
+                "value": "1",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cma-token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{cma-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/content_types/componentChigo/published",
+              "host": [
+                "{{cma-endpoint}}"
+              ],
+              "path": [
+                "spaces",
+                "{{space-id}}",
+                "environments",
+                "{{environment-id}}",
+                "content_types",
+                "componentChigo",
+                "published"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Content type",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.contentful.management.v1+json",
+                "type": "text"
+              },
+              {
+                "key": "X-Contentful-Version",
+                "value": "1",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cma-token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{cma-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/content_types/componentChigo",
+              "host": [
+                "{{cma-endpoint}}"
+              ],
+              "path": [
+                "spaces",
+                "{{space-id}}",
+                "environments",
+                "{{environment-id}}",
+                "content_types",
+                "componentChigo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add custom locale",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.contentful.management.v1+json",
+                "type": "text"
+              },
+              {
+                "key": "X-Contentful-Version",
+                "value": "X",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cma-token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Nigerian Pidgin English\",\n    \"code\": \"pcm-NG\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{cma-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/locales?locale=",
+              "host": [
+                "{{cma-endpoint}}"
+              ],
+              "path": [
+                "spaces",
+                "{{space-id}}",
+                "environments",
+                "{{environment-id}}",
+                "locales"
+              ],
+              "query": [
+                {
+                  "key": "locale",
+                  "value": "",
+                  "description": "input custom locale value",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Snapshot By Content Type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.contentful.management.v1+json",
+                "type": "text"
+              },
+              {
+                "key": "X-Contentful-Version",
+                "value": "X",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cma-token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"💎 Component Chigo\",\n    \"fields\": [\n        {\n            \"id\": \"title\",\n            \"name\": \"Title\",\n            \"required\": true,\n            \"localized\": true,\n            \"type\": \"Text\"\n        },\n        {\n            \"id\": \"body\",\n            \"name\": \"Body\",\n            \"required\": true,\n            \"localized\": true,\n            \"type\": \"Text\"\n        }\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{cma-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/content_types/heroBanner/snapshots",
+              "host": [
+                "{{cma-endpoint}}"
+              ],
+              "path": [
+                "spaces",
+                "{{space-id}}",
+                "environments",
+                "{{environment-id}}",
+                "content_types",
+                "heroBanner",
+                "snapshots"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Snapshot By Entry",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/vnd.contentful.management.v1+json",
+                "type": "text"
+              },
+              {
+                "key": "X-Contentful-Version",
+                "value": "X",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cma-token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"💎 Component Chigo\",\n    \"fields\": [\n        {\n            \"id\": \"title\",\n            \"name\": \"Title\",\n            \"required\": true,\n            \"localized\": true,\n            \"type\": \"Text\"\n        },\n        {\n            \"id\": \"body\",\n            \"name\": \"Body\",\n            \"required\": true,\n            \"localized\": true,\n            \"type\": \"Text\"\n        }\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{cma-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries/5Z4tHSyvjC6BlHZLtT8J1Q/snapshots",
+              "host": [
+                "{{cma-endpoint}}"
+              ],
+              "path": [
+                "spaces",
+                "{{space-id}}",
+                "environments",
+                "{{environment-id}}",
+                "entries",
+                "5Z4tHSyvjC6BlHZLtT8J1Q",
+                "snapshots"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SCIM add user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/scim+json",
+                "type": "text"
+              },
+              {
+                "key": "X-Contentful-Version",
+                "value": "X",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cma-token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"schemas\": [\n        \"urn:ietf:params:scim:schemas:core:2.0:User\"\n    ],\n    \"userName\": \"kawa.chigozirim@gmail.com\",\n    \"name\": {\n        \"givenName\": \"Chigo\",\n        \"familyName\": \"Riddim\"\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{cma-endpoint}}/scim/v2/organizations/2PLmiG6i5FTNv4J77EL9ER/Users",
+              "host": [
+                "{{cma-endpoint}}"
+              ],
+              "path": [
+                "scim",
+                "v2",
+                "organizations",
+                "2PLmiG6i5FTNv4J77EL9ER",
+                "Users"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Documentation : [https://www.contentful.com/developers/docs/references/content-management-api/](https://www.contentful.com/developers/docs/references/content-management-api/)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "item": [
+        {
+          "name": "Get Image",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{images-endpoint}}/6epyyftvexoa/49Jr5cCJx80YVP1cQcWacR/e871c7033d11bf2440f38907bfede44d/French_Polynesia_-_44",
+              "host": [
+                "{{images-endpoint}}"
+              ],
+              "path": [
+                "6epyyftvexoa",
+                "49Jr5cCJx80YVP1cQcWacR",
+                "e871c7033d11bf2440f38907bfede44d",
+                "French_Polynesia_-_44"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Progressive JPEG",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "/*",
+                  "",
+                  "Progressive JPEGs",
+                  "You can request a JPEG image as a progressive JPEG.",
+                  "",
+                  "The progressive JPEG format stores multiple passes of an image in progressively higher detail. While a progressive image is loading, the viewer first sees a lower quality pixelated version, which gradually improves in detail, until the image is fully downloaded. This displays the image as early as possible in order to maintain the layout as designed.",
+                  "",
+                  "*/"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{images-endpoint}}/6epyyftvexoa/3eMGf2cKuA4ePf9kPuyXtD/6fba992a63f9aeac49a46aaa72bef291/people.jpg?fm=jpg&fl=progressive",
+              "host": [
+                "{{images-endpoint}}"
+              ],
+              "path": [
+                "6epyyftvexoa",
+                "3eMGf2cKuA4ePf9kPuyXtD",
+                "6fba992a63f9aeac49a46aaa72bef291",
+                "people.jpg"
+              ],
+              "query": [
+                {
+                  "key": "fm",
+                  "value": "jpg",
+                  "description": "jpg | png | webp | gif | avif"
+                },
+                {
+                  "key": "fl",
+                  "value": "progressive",
+                  "description": "load a progressive jpg"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "8-bit PNG",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "/*",
+                  "",
+                  "You can request a PNG image as a 8-bit PNG.",
+                  "",
+                  "8-bit PNG images support up to 256 colors and weight less than the standard 24-bit PNG equivalent. The 8-bit PNG format is mostly used for simple images, such as icons or logos.",
+                  "",
+                  "*/"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{images-endpoint}}/6epyyftvexoa/49Jr5cCJx80YVP1cQcWacR/e871c7033d11bf2440f38907bfede44d/French_Polynesia_-_44?fm=png&fl=png8",
+              "host": [
+                "{{images-endpoint}}"
+              ],
+              "path": [
+                "6epyyftvexoa",
+                "49Jr5cCJx80YVP1cQcWacR",
+                "e871c7033d11bf2440f38907bfede44d",
+                "French_Polynesia_-_44"
+              ],
+              "query": [
+                {
+                  "key": "fm",
+                  "value": "png",
+                  "description": "jpg | png | webp | gif | avif"
+                },
+                {
+                  "key": "fl",
+                  "value": "png8"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Resize an image",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "/*",
+                  "",
+                  "Specify width & height",
+                  "You can resize the image to the desired width and height. The maximum allowed value is 4000 pixels. The default is the original image width and height.",
+                  "",
+                  "*/"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{images-endpoint}}/6epyyftvexoa/49Jr5cCJx80YVP1cQcWacR/e871c7033d11bf2440f38907bfede44d/French_Polynesia_-_44?fit=pad&bg=%23ffffff&w=200&h=200",
+              "host": [
+                "{{images-endpoint}}"
+              ],
+              "path": [
+                "6epyyftvexoa",
+                "49Jr5cCJx80YVP1cQcWacR",
+                "e871c7033d11bf2440f38907bfede44d",
+                "French_Polynesia_-_44"
+              ],
+              "query": [
+                {
+                  "key": "fit",
+                  "value": "pad",
+                  "description": "pad | fill | scale | crop | thumb"
+                },
+                {
+                  "key": "bg",
+                  "value": "%23ffffff"
+                },
+                {
+                  "key": "w",
+                  "value": "200"
+                },
+                {
+                  "key": "h",
+                  "value": "200"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crop Rounded Corners",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "/*",
+                  "",
+                  "Crop rounded corners & circle/elipsis",
+                  "You can add rounded corners to your image or crop to a circle/ellipse.",
+                  "",
+                  "Possible values:",
+                  "",
+                  "The size of the corner radius in pixels.",
+                  "",
+                  "max keyword for a full circle/ellipse.",
+                  "",
+                  "The default is 0.",
+                  "",
+                  "Rounded corners use background color as padding color, unless the format is jpg and resizing behavior is pad, then default to white.",
+                  "",
+                  "*/"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{images-endpoint}}/6epyyftvexoa/49Jr5cCJx80YVP1cQcWacR/e871c7033d11bf2440f38907bfede44d/French_Polynesia_-_44?r=max&w=500&h=500&bg=rgb:9090ff",
+              "host": [
+                "{{images-endpoint}}"
+              ],
+              "path": [
+                "6epyyftvexoa",
+                "49Jr5cCJx80YVP1cQcWacR",
+                "e871c7033d11bf2440f38907bfede44d",
+                "French_Polynesia_-_44"
+              ],
+              "query": [
+                {
+                  "key": "r",
+                  "value": "max",
+                  "description": "10 | 20 | max"
+                },
+                {
+                  "key": "w",
+                  "value": "500"
+                },
+                {
+                  "key": "h",
+                  "value": "500"
+                },
+                {
+                  "key": "bg",
+                  "value": "rgb:9090ff"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Change Image Quality",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "/*",
+                  "",
+                  "Quality",
+                  "You can alter the quality of the image, expressed as a percentage value between 1 and 100. Quality value is only ignored for 8-bit PNGs.",
+                  "",
+                  "*/"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{images-endpoint}}/6epyyftvexoa/49Jr5cCJx80YVP1cQcWacR/e871c7033d11bf2440f38907bfede44d/French_Polynesia_-_44?fm=jpg&q=50",
+              "host": [
+                "{{images-endpoint}}"
+              ],
+              "path": [
+                "6epyyftvexoa",
+                "49Jr5cCJx80YVP1cQcWacR",
+                "e871c7033d11bf2440f38907bfede44d",
+                "French_Polynesia_-_44"
+              ],
+              "query": [
+                {
+                  "key": "fm",
+                  "value": "jpg",
+                  "description": "jpg | png | webp | gif | avif"
+                },
+                {
+                  "key": "q",
+                  "value": "50",
+                  "description": "1 - 100"
+                },
+                {
+                  "key": "bg",
+                  "value": "rgb:9090ff",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Specify Focus Area",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "/*",
+                  "",
+                  "Specify focus area",
+                  "You can choose the focus area for resizing when using fit type pad, fill, crop or thumb. Focus area has no effect on the default or scale fit type.",
+                  "",
+                  "Possible values:",
+                  "",
+                  "center, top, right, left, bottom.",
+                  "",
+                  "top_right, top_left, bottom_right, bottom_left.",
+                  "",
+                  "face for the largest face detected.",
+                  "",
+                  "faces for all the faces detected.",
+                  "",
+                  "The default is center.",
+                  "",
+                  "*/"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{images-endpoint}}/6epyyftvexoa/3eMGf2cKuA4ePf9kPuyXtD/6fba992a63f9aeac49a46aaa72bef291/people.jpg?fit=fill&f=faces&h=400&w=400",
+              "host": [
+                "{{images-endpoint}}"
+              ],
+              "path": [
+                "6epyyftvexoa",
+                "3eMGf2cKuA4ePf9kPuyXtD",
+                "6fba992a63f9aeac49a46aaa72bef291",
+                "people.jpg"
+              ],
+              "query": [
+                {
+                  "key": "fit",
+                  "value": "fill",
+                  "description": "pad | fill  | crop | thumb"
+                },
+                {
+                  "key": "f",
+                  "value": "faces",
+                  "description": "center | top | right | left | bottom_right | face | faces"
+                },
+                {
+                  "key": "h",
+                  "value": "400"
+                },
+                {
+                  "key": "w",
+                  "value": "400"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GPL",
+      "item": [
+        {
+          "name": "Fetch Schema",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "{\n  \n  __schema{\n    queryType{\n      name\n    }\n    mutationType{\n      name\n    }\n    types{\n      name\n      kind\n      description\n    }\n  }\n}\n",
+                "variables": ""
+              }
+            },
+            "url": {
+              "raw": "{{graphql-endpont}}/content/v1/spaces/{{space-id}}/environments/{{environment-id}}?access_token={{cda-token}}",
+              "host": [
+                "{{graphql-endpont}}"
+              ],
+              "path": [
+                "content",
+                "v1",
+                "spaces",
+                "{{space-id}}",
+                "environments",
+                "{{environment-id}}"
+              ],
+              "query": [
+                {
+                  "key": "access_token",
+                  "value": "{{cda-token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fetch Hero",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "{\n  landingPageCollection(limit: 200) {\n    total\n    items {\n      _id\n      title\n      slug\n      contentCollection(limit: 10) {\n        items {\n          __typename\n          ... on HeroBanner {\n            headline\n            image {\n              title\n              url\n            }\n          }\n          ... on DuplexSection {\n            title\n            subtitle\n          }\n        }\n      }\n    }\n  }\n}\n",
+                "variables": ""
+              }
+            },
+            "url": {
+              "raw": "{{graphql-endpont}}/content/v1/spaces/{{space-id}}/environments/{{environment-id}}?access_token={{cda-token}}",
+              "host": [
+                "{{graphql-endpont}}"
+              ],
+              "path": [
+                "content",
+                "v1",
+                "spaces",
+                "{{space-id}}",
+                "environments",
+                "{{environment-id}}"
+              ],
+              "query": [
+                {
+                  "key": "access_token",
+                  "value": "{{cda-token}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Test",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{cda-endpoint}}/spaces/{{space-id}}/environments/{{environment-id}}/entries?access_token={{cda-token}}",
+          "host": [
+            "{{cda-endpoint}}"
+          ],
+          "path": [
+            "spaces",
+            "{{space-id}}",
+            "environments",
+            "{{environment-id}}",
+            "entries"
+          ],
+          "query": [
+            {
+              "key": "access_token",
+              "value": "{{cda-token}}"
+            },
+            {
+              "key": "content_type",
+              "value": "{{content-type}}",
+              "disabled": true
+            },
+            {
+              "key": "include",
+              "value": "6",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "cda-endpoint",
+      "value": "https://cdn.contentful.com"
+    },
+    {
+      "key": "cda-token",
+      "value": ""
+    },
+    {
+      "key": "cpa-endpoint",
+      "value": "https://preview.contentful.com"
+    },
+    {
+      "key": "cpa-token",
+      "value": ""
+    },
+    {
+      "key": "cma-endpoint",
+      "value": "https://api.contentful.com"
+    },
+    {
+      "key": "cma-token",
+      "value": ""
+    },
+    {
+      "key": "space-id",
+      "value": ""
+    },
+    {
+      "key": "environment-id",
+      "value": "master"
+    },
+    {
+      "key": "content-type",
+      "value": "landingPage"
+    },
+    {
+      "key": "syncToken",
+      "value": ""
+    },
+    {
+      "key": "images-endpoint",
+      "value": "https://images.ctfassets.net"
+    },
+    {
+      "key": "firstSnapShotId",
+      "value": ""
+    },
+    {
+      "key": "graphql-endpont",
+      "value": "https://graphql.contentful.com"
+    }
+  ]
+}
